@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJCrate</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+
+  <div id="titlebar" data-tauri-drag-region>
+    <div id="titlebar-drag" data-tauri-drag-region>DJCrate</div>
+    <div id="window-controls">
+      <button class="wc-btn" id="btn-minimize" title="Minimize">&#8722;</button>
+      <button class="wc-btn" id="btn-maximize" title="Maximize">&#9633;</button>
+      <button class="wc-btn" id="btn-close"    title="Close">&#10005;</button>
+    </div>
+  </div>
+
+  <div id="app">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────── -->
+    <aside id="sidebar">
+
+      <section class="sidebar-section">
+        <div id="stats">—</div>
+        <button id="btn-scan">+ Scan Folder</button>
+        <button id="btn-rescan" class="hidden">↺ Re-scan</button>
+        <div id="last-folder" class="muted small"></div>
+        <div id="scan-status"></div>
+        <button id="btn-identify" class="hidden">↺ Re-identify unmatched</button>
+        <div id="identify-status"></div>
+        <div id="identify-progress-wrap" class="hidden">
+          <div id="identify-progress-bar"></div>
+        </div>
+      </section>
+
+      <section class="sidebar-section">
+        <input type="text" id="search-input" placeholder="Search title or artist…">
+      </section>
+
+      <section class="sidebar-section">
+        <h4>Binary Tags</h4>
+        <div id="binary-tag-filters"><em class="muted">No tags yet</em></div>
+      </section>
+
+      <section class="sidebar-section">
+        <h4>Spectrum Filters</h4>
+        <div id="spectrum-filters-list"></div>
+        <div id="add-spectrum-filter">
+          <input type="text"   id="sf-name"  placeholder="Tag name">
+          <div class="sf-range-row">
+            <label>Min <input type="number" id="sf-min" min="1" max="10" value="1"></label>
+            <label>Max <input type="number" id="sf-max" min="1" max="10" value="10"></label>
+            <button id="btn-add-sf">Add</button>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ── Track table ─────────────────────────────────────────── -->
+    <main id="track-table-wrap">
+      <table id="track-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Artist</th>
+            <th>Dur</th>
+            <th>Binary Tags</th>
+            <th>Spectrum Tags</th>
+          </tr>
+        </thead>
+        <tbody id="track-tbody"></tbody>
+      </table>
+      <div id="empty-state">
+        <span>No tracks. Click <strong>+ Scan Folder</strong> to add music.</span>
+      </div>
+    </main>
+
+    <!-- ── Detail panel ────────────────────────────────────────── -->
+    <aside id="detail-panel" class="hidden">
+      <div id="detail-inner">
+        <div class="field-group">
+          <label>Title</label>
+          <input type="text" id="detail-title">
+        </div>
+        <div class="field-group">
+          <label>Artist</label>
+          <input type="text" id="detail-artist">
+        </div>
+        <div id="detail-filepath" class="muted small"></div>
+
+        <hr>
+
+        <div class="detail-section">
+          <h4>Binary Tags</h4>
+          <div id="detail-binary-tags" class="chip-list"></div>
+          <div class="tag-add-row">
+            <input type="text" id="new-binary-tag" placeholder="Tag name">
+            <button id="btn-add-binary-tag">Add</button>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Spectrum Tags</h4>
+          <div id="detail-spectrum-tags"></div>
+          <div class="tag-add-row">
+            <input type="text"   id="new-spectrum-tag"   placeholder="Tag name">
+            <input type="number" id="new-spectrum-score" min="1" max="10" value="5">
+            <button id="btn-set-spectrum-tag">Set</button>
+          </div>
+        </div>
+
+        <hr>
+
+        <button id="btn-delete-track" class="btn-danger">Delete from library</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

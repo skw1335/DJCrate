@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "src-tauri",
+    "song_validation",
+]
+resolver = "2"
